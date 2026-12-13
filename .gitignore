@@ -1,0 +1,23 @@
+node_modules/
+dist/
+src-tauri/target/
+.DS_Store
+Thumbs.db
+
+# Secrets, environment, and logs
+.env
+.env.*
+*.log
+*.key
+*.pem
+
+# Local vaults, test data, and temporary Python/Lean environments
+*vault*/
+.system/
+ocr-venv/
+__pycache__/
+*.pyc
+.lake/
+
+# Compiled downloader binary (attached to GitHub Releases)
+downloader/*.exe

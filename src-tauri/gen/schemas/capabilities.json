@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Default capability for Atenas main and detached tab windows","local":true,"windows":["*"],"permissions":["core:default","dialog:default"]}}

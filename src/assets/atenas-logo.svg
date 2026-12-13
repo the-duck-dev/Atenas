@@ -1,0 +1,34 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="logo/obsidian-owl">
+<path id="Vector" d="M24 30L44 38C52 33 76 33 84 38L104 30L100 66C100 92 84 110 64 114C44 110 28 92 28 66L24 30Z" fill="url(#paint0_linear_0_20)"/>
+<path id="Vector_2" d="M34 42L47 46C55 43 73 43 81 46L94 42L91 64C91 81 79 92 64 95C49 92 37 81 37 64L34 42Z" fill="#181716"/>
+<path id="Vector_3" d="M28 68C28 90 42 106 60 112C48 100 43 86 44 72C37 71 32 69 28 68Z" fill="url(#paint1_linear_0_20)"/>
+<path id="Vector_4" d="M100 68C100 90 86 106 68 112C80 100 85 86 84 72C91 71 96 69 100 68Z" fill="url(#paint2_linear_0_20)"/>
+<path id="Vector_5" d="M49 71C55.0751 71 60 66.0751 60 60C60 53.9249 55.0751 49 49 49C42.9249 49 38 53.9249 38 60C38 66.0751 42.9249 71 49 71Z" fill="#F3EFEA"/>
+<path id="Vector_6" d="M49 65.5C52.0376 65.5 54.5 63.0376 54.5 60C54.5 56.9624 52.0376 54.5 49 54.5C45.9624 54.5 43.5 56.9624 43.5 60C43.5 63.0376 45.9624 65.5 49 65.5Z" fill="#181716"/>
+<path id="Vector_7" d="M51.5 59.5C52.6046 59.5 53.5 58.6046 53.5 57.5C53.5 56.3954 52.6046 55.5 51.5 55.5C50.3954 55.5 49.5 56.3954 49.5 57.5C49.5 58.6046 50.3954 59.5 51.5 59.5Z" fill="#F2B880"/>
+<path id="Vector_8" d="M79 71C85.0751 71 90 66.0751 90 60C90 53.9249 85.0751 49 79 49C72.9249 49 68 53.9249 68 60C68 66.0751 72.9249 71 79 71Z" fill="#F3EFEA"/>
+<path id="Vector_9" d="M79 65.5C82.0376 65.5 84.5 63.0376 84.5 60C84.5 56.9624 82.0376 54.5 79 54.5C75.9624 54.5 73.5 56.9624 73.5 60C73.5 63.0376 75.9624 65.5 79 65.5Z" fill="#181716"/>
+<path id="Vector_10" d="M81.5 59.5C82.6046 59.5 83.5 58.6046 83.5 57.5C83.5 56.3954 82.6046 55.5 81.5 55.5C80.3954 55.5 79.5 56.3954 79.5 57.5C79.5 58.6046 80.3954 59.5 81.5 59.5Z" fill="#F2B880"/>
+<path id="Vector_11" d="M64 65L70 74L64 85L58 74L64 65Z" fill="#F2B880"/>
+<path id="Vector_12" d="M48 26L64 18L80 26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#7BC4A4"/>
+<path id="Vector_13" d="M64 22C66.2091 22 68 20.2091 68 18C68 15.7909 66.2091 14 64 14C61.7909 14 60 15.7909 60 18C60 20.2091 61.7909 22 64 22Z" fill="#F2B880"/>
+<path id="Vector_14" d="M48 29C49.6569 29 51 27.6569 51 26C51 24.3431 49.6569 23 48 23C46.3431 23 45 24.3431 45 26C45 27.6569 46.3431 29 48 29Z" fill="#7BC4A4"/>
+<path id="Vector_15" d="M80 29C81.6569 29 83 27.6569 83 26C83 24.3431 81.6569 23 80 23C78.3431 23 77 24.3431 77 26C77 27.6569 78.3431 29 80 29Z" fill="#B39DDB"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_20" x1="20" y1="16" x2="108" y2="114" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F2B880"/>
+<stop offset="0.55" stop-color="#E08A5E"/>
+<stop offset="1" stop-color="#B85D38"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_20" x1="28" y1="54" x2="100" y2="112" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E08A5E" stop-opacity="0.95"/>
+<stop offset="1" stop-color="#B39DDB" stop-opacity="0.85"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_20" x1="28" y1="54" x2="100" y2="112" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E08A5E" stop-opacity="0.95"/>
+<stop offset="1" stop-color="#B39DDB" stop-opacity="0.85"/>
+</linearGradient>
+</defs>
+</svg>
