@@ -477,6 +477,12 @@ namespace AtenasDownloader
             string venvDir = Path.Combine(localAppData, "Atenas", "ocr-venv");
             string venvPython = Path.Combine(venvDir, "Scripts", "python.exe");
 
+            if (File.Exists(venvPython) && !IsCompatiblePython(venvPython))
+            {
+                Log("Existing ocr-venv uses an incompatible Python version; recreating with " + pythonExe + "...");
+                Directory.Delete(venvDir, true);
+            }
+
             if (!File.Exists(venvPython))
             {
                 SetStatus("Creating OCR virtual environment...", 62);
@@ -595,41 +601,91 @@ namespace AtenasDownloader
             }
         }
 
+        private static bool IsCompatiblePython(string pythonExe)
+        {
+            try
+            {
+                var psi = new ProcessStartInfo
+                {
+                    FileName = pythonExe,
+                    Arguments = "-c \"import sys, platform; ok = (3,10) <= sys.version_info[:2] <= (3,12) and platform.architecture()[0] == '64bit'; print('OK' if ok else 'NO')\"",
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true
+                };
+                using (var p = Process.Start(psi))
+                {
+                    if (p != null)
+                    {
+                        string output = p.StandardOutput.ReadToEnd().Trim();
+                        p.WaitForExit(3000);
+                        return p.ExitCode == 0 && output == "OK";
+                    }
+                }
+            }
+            catch { }
+            return false;
+        }
+
+        private static string TryResolvePyLauncher(string versionFlag)
+        {
+            try
+            {
+                var psi = new ProcessStartInfo
+                {
+                    FileName = "py",
+                    Arguments = versionFlag + " -c \"import sys; print(sys.executable)\"",
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true
+                };
+                using (var p = Process.Start(psi))
+                {
+                    if (p != null)
+                    {
+                        string exe = p.StandardOutput.ReadToEnd().Trim();
+                        p.WaitForExit(3000);
+                        if (p.ExitCode == 0 && File.Exists(exe) && IsCompatiblePython(exe))
+                        {
+                            return exe;
+                        }
+                    }
+                }
+            }
+            catch { }
+            return null;
+        }
+
         private static string FindPythonExecutable()
         {
+            foreach (string flag in new[] { "-3.11", "-3.12", "-3.10" })
+            {
+                string resolved = TryResolvePyLauncher(flag);
+                if (resolved != null) return resolved;
+            }
+
             string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            string programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
             string[] candidates = new[]
             {
                 Path.Combine(localAppData, "Programs", "Python", "Python311", "python.exe"),
                 Path.Combine(localAppData, "Programs", "Python", "Python312", "python.exe"),
                 Path.Combine(localAppData, "Programs", "Python", "Python310", "python.exe"),
+                Path.Combine(programFiles, "Python311", "python.exe"),
+                Path.Combine(programFiles, "Python312", "python.exe"),
+                Path.Combine(programFiles, "Python310", "python.exe"),
                 "python",
                 "python3"
             };
 
             foreach (string candidate in candidates)
             {
-                try
+                if (IsCompatiblePython(candidate))
                 {
-                    var psi = new ProcessStartInfo
-                    {
-                        FileName = candidate,
-                        Arguments = "--version",
-                        RedirectStandardOutput = true,
-                        RedirectStandardError = true,
-                        UseShellExecute = false,
-                        CreateNoWindow = true
-                    };
-                    using (var p = Process.Start(psi))
-                    {
-                        if (p != null)
-                        {
-                            p.WaitForExit(3000);
-                            if (p.ExitCode == 0) return candidate;
-                        }
-                    }
+                    return candidate;
                 }
-                catch { }
             }
             return null;
         }
